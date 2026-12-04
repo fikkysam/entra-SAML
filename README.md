@@ -4,7 +4,7 @@
 
 This repository documents a hands-on hybrid identity lab connecting on-premises Active Directory Domain Services (AD DS), Microsoft Entra ID, and a SAML 2.0 service provider built with SimpleSAMLphp.
 
-The practical objective was to create an on-premises test identity, use Microsoft Entra Connect to bring that identity into Microsoft Entra ID, assign access through a security group, and validate federated authentication to a SAML service provider.
+The practical objective was to create an on-premises test identity, use Microsoft Entra Connect to bring that identity into Microsoft Entra ID, assign access through a security group, validate federated authentication to a SAML service provider, and demonstrate Conditional Access controls over the application.
 
 ## Architecture
 
@@ -60,6 +60,24 @@ SimpleSAMLphp (SAML Service Provider) on XAMPP / Windows
 - Successfully authenticated both the Entra administrator account and the synchronized **Daniel Anderson** test account.
 - Verified the returned SAML subject and identity attributes on the SimpleSAMLphp session status page, including Daniel's email-format NameID.
 
+### 5. Conditional Access — MFA requirement
+- Created a Conditional Access policy named `mfa policy`.
+- Scoped the policy to the Daniel Anderson test account and the `IAM-Lab-SAML-Application` enterprise application.
+- Configured the grant control to **Grant access** with **Require multifactor authentication**.
+- Tested the sign-in flow and observed a Microsoft Authenticator number-matching approval challenge.
+- Completed authentication and verified that Daniel reached the SimpleSAMLphp session status page.
+
+### 6. Conditional Access — location-based blocking
+- Created a named location called `block-canada-lab` and configured it as a country-based location for **Canada**.
+- Created a Conditional Access policy named `BLOCK CANADA`.
+- Scoped the policy to the Daniel Anderson test account and the `IAM-Lab-SAML-Application` enterprise application.
+- Configured the Network condition to include the `block-canada-lab` named location.
+- Configured the grant control to **Block access** and enabled the policy.
+- Tested Daniel's access from Canada. Microsoft Entra displayed: **“You cannot access this right now”** and explained that the sign-in succeeded but did not meet the access criteria.
+- This demonstrates the distinction between authentication and authorization: Daniel's identity was authenticated, but Conditional Access denied access to the protected application based on the sign-in location.
+
+**Policy scope note:** The location-blocking policy targets the Daniel Anderson lab account and the specified SAML enterprise application. It is not a tenant-wide location restriction.
+
 ## Evidence screenshots
 
 The selected evidence set is intended to show distinct implementation milestones rather than every intermediate or duplicate screen capture.
@@ -81,12 +99,15 @@ The selected evidence set is intended to show distinct implementation milestones
 | 13 | `13-powershell-verify-daniel-ad-account.jpg` | PowerShell verification of Daniel's AD account attributes and distinguished name. |
 | 14 | `14-create-m365-security-group.jpg` | Creation of the `GG-M365-Users` global security group. |
 | 15 | `15-daniel-successful-saml-login.jpg` | Successful SAML sign-in as Daniel, with the returned identity attributes and email-format NameID displayed by SimpleSAMLphp. |
+| 16 | `16-create-canada-named-location.jpg` | The named-location configuration for `block-canada-lab` in Microsoft Entra Conditional Access. |
+| 17 | `17-block-canada-policy-user-and-app-scope.jpg` | The `BLOCK CANADA` policy scoped to Daniel Anderson and the SAML enterprise application. |
+| 18 | `18-block-canada-policy-network-condition.jpg` | Selection of the `block-canada-lab` named location in the policy's network condition. |
+| 19 | `19-block-canada-policy-configuration.jpg` | The policy configuration page showing the selected target resource and location condition. |
+| 20 | `20-daniel-canada-location-access-blocked.jpg` | Daniel's sign-in being denied because the sign-in did not meet the Conditional Access requirements. |
 
-The selected screenshot archive is prepared separately as `entra-SAML-selected-evidence.zip`. Extract it into the repository's `evidence/screenshots/` directory to add the individual image files.
+Place the corresponding image files in `evidence/screenshots/` using the filenames above. Review screenshots before publishing; redact tenant identifiers, object identifiers, email addresses, and other details you do not want publicly exposed.
 
 ## Repository layout
-
-After adding the evidence archive, the recommended layout is:
 
 ```text
 entra-SAML/
@@ -94,9 +115,13 @@ entra-SAML/
 └── evidence/
     └── screenshots/
         ├── 01-active-directory-ou-structure.jpg
-        ├── 02-create-daniel-anderson-ad-user.jpg
         ├── ...
-        └── 15-daniel-successful-saml-login.jpg
+        ├── 15-daniel-successful-saml-login.jpg
+        ├── 16-create-canada-named-location.jpg
+        ├── 17-block-canada-policy-user-and-app-scope.jpg
+        ├── 18-block-canada-policy-network-condition.jpg
+        ├── 19-block-canada-policy-configuration.jpg
+        └── 20-daniel-canada-location-access-blocked.jpg
 ```
 
 ## Technologies and tools
@@ -106,7 +131,9 @@ entra-SAML/
 - PowerShell ActiveDirectory module
 - Microsoft Entra ID
 - Microsoft Entra Connect
+- Conditional Access and named locations
 - Enterprise applications and SAML 2.0
+- Microsoft Authenticator
 - SimpleSAMLphp
 - PHP and Composer
 - XAMPP / Apache
@@ -118,8 +145,9 @@ entra-SAML/
 - Keep the Quick Tunnel process running while testing the externally accessible SP.
 - Do not commit private keys, passwords, SimpleSAMLphp admin credentials, secrets, or unredacted production identity data.
 - Before publishing screenshots, review them for tenant identifiers, object identifiers, user email addresses, and other information you do not want publicly exposed.
-- This is a lab demonstration. It validates the SAML sign-in flow and synchronized test identity; it does not by itself demonstrate SCIM provisioning or a production-ready deployment.
+- The Canada blocking policy is a lab demonstration scoped to one test user and one enterprise application. Do not use this as a production policy without reviewing exclusions, emergency access accounts, location accuracy, and organizational requirements.
+- This is a lab demonstration. It validates the SAML sign-in flow, synchronized test identity, MFA requirement, and country-based access restriction; it does not by itself demonstrate SCIM provisioning or a production-ready deployment.
 
 ## Outcome
 
-The lab successfully demonstrated a hybrid identity path in which an account created in on-premises Active Directory was brought into Microsoft Entra ID using Microsoft Entra Connect, included in an assigned security group, and authenticated through Microsoft Entra ID to a SimpleSAMLphp SAML 2.0 service provider. The successful Daniel Anderson sign-in is the end-to-end validation evidence for this implementation.
+The lab successfully demonstrated a hybrid identity path in which an account created in on-premises Active Directory was brought into Microsoft Entra ID using Microsoft Entra Connect, included in an assigned security group, and authenticated through Microsoft Entra ID to a SimpleSAMLphp SAML 2.0 service provider. It also demonstrated Conditional Access controls requiring MFA and blocking the selected test account from the SAML application when the sign-in originated from Canada.
