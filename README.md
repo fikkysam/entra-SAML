@@ -4,14 +4,15 @@
 
 This repository documents a hands-on hybrid identity lab connecting on-premises Active Directory Domain Services (AD DS), Microsoft Entra ID, and a SAML 2.0 service provider built with SimpleSAMLphp.
 
-The practical objective was to create an on-premises test identity, synchronize it to Microsoft Entra ID, assign access through a security group, and validate federated authentication to a SAML service provider.
+The practical objective was to create an on-premises test identity, use Microsoft Entra Connect to bring that identity into Microsoft Entra ID, assign access through a security group, and validate federated authentication to a SAML service provider.
 
 ## Architecture
 
 ```text
 Active Directory Domain Services (lab.local)
         |
-        | Microsoft Entra Connect synchronization
+        | Microsoft Entra Connect
+        | (directory synchronization)
         v
 Microsoft Entra ID (fikayo.onmicrosoft.com)
         |
@@ -37,8 +38,8 @@ SimpleSAMLphp (SAML Service Provider) on XAMPP / Windows
 - Created the test user **Daniel Anderson** in the IAM-Lab Users OU.
 - Created security groups for the lab, including `GG-M365-Users`, `GG-Salesforce-Users`, and `GG-ServiceNow-Users`.
 
-### 2. Identity synchronization and group membership
-- Configured Microsoft Entra Connect to synchronize the on-premises identity to Microsoft Entra ID.
+### 2. Microsoft Entra Connect and directory synchronization
+- Configured **Microsoft Entra Connect** to connect the on-premises Active Directory environment to Microsoft Entra ID and synchronize the selected identity.
 - Verified Daniel Anderson in Active Directory using PowerShell.
 - Added Daniel to `GG-M365-Users` and verified the group membership.
 - Confirmed the corresponding user and group membership in the Entra admin center.
@@ -121,4 +122,4 @@ entra-SAML/
 
 ## Outcome
 
-The lab successfully demonstrated a hybrid identity path in which an account created in on-premises Active Directory was synchronized to Microsoft Entra ID, included in an assigned security group, and authenticated through Microsoft Entra ID to a SimpleSAMLphp SAML 2.0 service provider. The successful Daniel Anderson sign-in is the end-to-end validation evidence for this implementation.
+The lab successfully demonstrated a hybrid identity path in which an account created in on-premises Active Directory was brought into Microsoft Entra ID using Microsoft Entra Connect, included in an assigned security group, and authenticated through Microsoft Entra ID to a SimpleSAMLphp SAML 2.0 service provider. The successful Daniel Anderson sign-in is the end-to-end validation evidence for this implementation.
