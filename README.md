@@ -139,15 +139,6 @@ entra-SAML/
 - XAMPP / Apache
 - Cloudflare Quick Tunnel
 
-## Important lab notes
-
-- The Cloudflare **Quick Tunnel** hostname is temporary. If it changes, update the SimpleSAMLphp `baseurlpath`, the SP Entity ID and ACS / logout URLs in Entra, and any other URL values that depend on that hostname.
-- Keep the Quick Tunnel process running while testing the externally accessible SP.
-- Do not commit private keys, passwords, SimpleSAMLphp admin credentials, secrets, or unredacted production identity data.
-- Before publishing screenshots, review them for tenant identifiers, object identifiers, user email addresses, and other information you do not want publicly exposed.
-- The Canada blocking policy is a lab demonstration scoped to one test user and one enterprise application. Do not use this as a production policy without reviewing exclusions, emergency access accounts, location accuracy, and organizational requirements.
-- This is a lab demonstration. It validates the SAML sign-in flow, synchronized test identity, MFA requirement, and country-based access restriction; it does not by itself demonstrate SCIM provisioning or a production-ready deployment.
-
 ## Outcome
 
 The lab successfully demonstrated a hybrid identity path in which an account created in on-premises Active Directory was brought into Microsoft Entra ID using Microsoft Entra Connect, included in an assigned security group, and authenticated through Microsoft Entra ID to a SimpleSAMLphp SAML 2.0 service provider. It also demonstrated Conditional Access controls requiring MFA and blocking the selected test account from the SAML application when the sign-in originated from Canada.
