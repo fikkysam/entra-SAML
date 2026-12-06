@@ -105,7 +105,6 @@ The selected evidence set is intended to show distinct implementation milestones
 | 19 | `19-block-canada-policy-configuration.jpg` | The policy configuration page showing the selected target resource and location condition. |
 | 20 | `20-daniel-canada-location-access-blocked.jpg` | Daniel's sign-in being denied because the sign-in did not meet the Conditional Access requirements. |
 
-Place the corresponding image files in `evidence/screenshots/` using the filenames above. Review screenshots before publishing; redact tenant identifiers, object identifiers, email addresses, and other details you do not want publicly exposed.
 
 ## Repository layout
 
